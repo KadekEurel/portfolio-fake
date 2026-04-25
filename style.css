@@ -221,6 +221,7 @@ nav .links a:hover {
 .marquee {
     display: flex;
     white-space: nowrap;
+    width: max-content;
     animation: marquee 25s linear infinite;
 }
 
@@ -230,6 +231,7 @@ nav .links a:hover {
     padding-right: 50px;
     font-weight: 400;
     letter-spacing: 2px;
+    flex-shrink: 0;
 }
 
 /* Projects */
