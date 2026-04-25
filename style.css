@@ -1,0 +1,425 @@
+:root {
+    --bg: #0f1115;
+    --text: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Background Orbs */
+.bg-orbs {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.6;
+    animation: float 20s infinite ease-in-out;
+}
+
+.orb-1 {
+    width: 600px;
+    height: 600px;
+    background: #ff4500;
+    top: -100px;
+    left: -100px;
+    animation-delay: 0s;
+}
+
+.orb-2 {
+    width: 500px;
+    height: 500px;
+    background: #4169e1;
+    bottom: -100px;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+.orb-3 {
+    width: 400px;
+    height: 400px;
+    background: #8a2be2;
+    top: 50%;
+    left: 50%;
+    animation-delay: -10s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-30px, 50px) scale(0.9); }
+}
+
+/* Glassmorphism Utility */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Nav */
+nav {
+    position: fixed;
+    top: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1200px;
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    z-index: 100;
+    border-radius: 100px !important;
+}
+
+nav .logo {
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: -1px;
+}
+
+nav .links a {
+    color: var(--text);
+    text-decoration: none;
+    margin-left: 3vw;
+    font-weight: 400;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: opacity 0.3s, transform 0.2s cubic-bezier(0.1, 0.7, 0.1, 1);
+    display: inline-block;
+}
+
+nav .links a:hover {
+    opacity: 0.7;
+}
+
+/* Hero */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.glass-hero {
+    padding: 4rem 6rem;
+    text-align: center;
+    margin-top: 5vh;
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 10vw, 10rem);
+    font-weight: 800;
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: -4px;
+    background: linear-gradient(45deg, #ff4500, #4169e1, #8a2be2, #ff1493);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: mesh-gradient 8s ease infinite;
+}
+
+@keyframes mesh-gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.hero .subtitle {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    font-weight: 400;
+    margin-top: 2rem;
+    opacity: 0.8;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Reveals */
+.reveal-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-up.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* About */
+.about {
+    padding: 15vh 5vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.about h2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.2;
+    margin-bottom: 4rem;
+    max-width: 1000px;
+    font-weight: 600;
+    letter-spacing: -1px;
+    text-align: center;
+}
+
+.about-content {
+    padding: 4rem;
+    max-width: 1000px;
+}
+
+.about-content p {
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    font-weight: 300;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+/* Marquee */
+.marquee-container {
+    width: 90%;
+    margin: 5vh auto;
+    overflow: hidden;
+    padding: 4vh 0;
+}
+
+.marquee {
+    display: flex;
+    white-space: nowrap;
+    animation: marquee 25s linear infinite;
+}
+
+.marquee span {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    text-transform: uppercase;
+    padding-right: 50px;
+    font-weight: 400;
+    letter-spacing: 2px;
+}
+
+/* Projects */
+.projects {
+    padding: 15vh 5vw;
+}
+
+.projects h2 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    margin-bottom: 10vh;
+    font-weight: 600;
+    text-align: center;
+}
+
+.project-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10vh;
+    padding: 3rem;
+    gap: 5vw;
+}
+
+.project-card:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.project-info {
+    flex: 1;
+}
+
+.project-info h3 {
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 1rem;
+    letter-spacing: -2px;
+}
+
+.project-info .tech {
+    font-size: 1.1rem;
+    opacity: 0.7;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.project-info .desc {
+    font-size: 1.2rem;
+    font-weight: 300;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+.project-img {
+    flex: 1.2;
+    height: 50vh;
+    overflow: hidden;
+    position: relative;
+    border-radius: 16px;
+}
+
+.img-placeholder {
+    width: 100%;
+    height: 130%; 
+    position: absolute;
+    top: -15%;
+    left: 0;
+    will-change: transform;
+}
+
+.bg-1 { background: linear-gradient(135deg, #ff4500, #ff8c00); }
+.bg-2 { background: linear-gradient(135deg, #4169e1, #00bfff); }
+.bg-3 { background: linear-gradient(135deg, #8a2be2, #ff1493); }
+
+/* Experience */
+.experience {
+    padding: 10vh 5vw 15vh 5vw;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.experience h2 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    margin-bottom: 8vh;
+    text-align: center;
+}
+
+.exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.exp-item {
+    display: flex;
+    padding: 3rem;
+    align-items: center;
+}
+
+.exp-year {
+    flex: 0 0 30%;
+    font-size: 1.2rem;
+    opacity: 0.7;
+}
+
+.exp-role h3 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+.exp-role p {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    font-weight: 300;
+}
+
+/* Contact */
+.contact {
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 5vw;
+}
+
+.glass-contact {
+    padding: 6rem 10vw;
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: clamp(3rem, 10vw, 10rem);
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -4px;
+}
+
+.social-links {
+    margin-top: 4rem;
+    display: flex;
+    justify-content: center;
+    gap: 4vw;
+}
+
+.social-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: clamp(1rem, 1.5vw, 1.5rem);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    transition: transform 0.2s cubic-bezier(0.1, 0.7, 0.1, 1);
+    display: inline-block;
+}
+
+.social-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0%;
+    height: 1px;
+    background: var(--text);
+    transition: width 0.3s;
+}
+
+.social-links a:hover::after {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; top: 1rem; width: 95%; }
+    .glass-hero { padding: 3rem 2rem; }
+    .about-content { padding: 2rem; }
+    .project-card, .project-card:nth-child(even) {
+        flex-direction: column;
+        padding: 2rem;
+    }
+    .project-img {
+        width: 100%;
+        height: 40vh;
+        margin-top: 2rem;
+    }
+    .exp-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 2rem;
+    }
+    .glass-contact { padding: 4rem 2rem; }
+}
