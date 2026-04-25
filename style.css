@@ -148,6 +148,7 @@ nav .links a:hover {
     background: linear-gradient(45deg, #ff4500, #4169e1, #8a2be2, #ff1493);
     background-size: 300% 300%;
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     animation: mesh-gradient 8s ease infinite;
 }
